@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Determines Time? | Project Documentation</title>
+<meta name="description" content="Documentation for What Determines Time?, an interactive almanac of sixteen engraved instruments for telling time.">
+<meta name="theme-color" content="#17110D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ink: #17110D;
+    --paper: #EEE4CF;
+    --paper-dim: #D9CBAE;
+    --rule: #8A7556;
+    --accent: #9C3D24;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink); }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font: 19px/1.6 "IM Fell English", Georgia, serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  header { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 32px; margin-bottom: 40px; }
+  header img.icon { width: 112px; height: 112px; }
+  h1 { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; font-size: clamp(2rem, 6vw, 3rem); margin: 16px 0 4px; letter-spacing: .02em; }
+  .tagline { font-style: italic; color: var(--paper-dim); margin: 0 0 28px; }
+  h2 { font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; font-size: 1.6rem; margin: 48px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+  a { color: var(--paper); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .button {
+    display: inline-block; padding: 12px 28px; border: 1px solid var(--paper);
+    font-family: "IBM Plex Mono", monospace; font-size: .85rem; letter-spacing: .12em;
+    text-transform: uppercase; text-decoration: none; margin: 4px;
+  }
+  .button.primary { background: var(--paper); color: var(--ink); }
+  .button:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  ol.instruments { columns: 2; column-gap: 32px; padding-left: 1.4em; }
+  ol.instruments li { break-inside: avoid; }
+  .mono { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--paper-dim); }
+  figure { margin: 24px 0; }
+  figure img, video { width: 100%; height: auto; display: block; }
+  .logo { background: var(--paper); padding: 24px; border-radius: 4px; }
+  .placeholder { border: 1px dashed var(--rule); padding: 20px; color: var(--paper-dim); font-style: italic; text-align: center; }
+  .icons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .icons img { width: 88px; height: 88px; }
+  footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 16px; text-align: center; }
+  @media (max-width: 560px) { ol.instruments { columns: 1; } body { font-size: 17px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="icon" src="assets/what-determines-time-icon_3.svg" alt="What Determines Time? icon: an iris with clock hands inside a ring of Roman numerals">
+    <h1>What Determines Time?</h1>
+    <p class="tagline">An almanac of sixteen engraved instruments for telling time.</p>
+    <a class="button primary" href="app/">Open the demo</a>
+    <a class="button" href="https://github.com/des112-f26/des112-what-determines-time">Source on GitHub</a>
+  </header>
+
+  <h2>About</h2>
+  <p>What Determines Time? is an interactive almanac. Each page is an engraved instrument for telling time, arranged from the most literal (a flip clock) to the most abstract (no clock at all). A guessing game unlocks the instruments in order. The site works on wide screens as a single scaled plate and on phones and tablets as one scrolling column.</p>
+
+  <h2>Screen recording</h2>
+  <!-- To add your recording: save it as docs/assets/screen-recording.mp4, then replace the placeholder div below with:
+       <video src="assets/screen-recording.mp4" controls playsinline preload="metadata"></video> -->
+  <div class="placeholder">Screen recording coming soon.</div>
+
+  <h2>The sixteen instruments</h2>
+  <ol class="instruments">
+    <li>Flip clock</li>
+    <li>Sundial</li>
+    <li>Water clock</li>
+    <li>Hourglass</li>
+    <li>Candle</li>
+    <li>Horizon</li>
+    <li>Stars</li>
+    <li>Remainder</li>
+    <li>Hunger</li>
+    <li>Heart</li>
+    <li>Breath</li>
+    <li>Cosmos</li>
+    <li>Tree rings</li>
+    <li>Light</li>
+    <li>Feeling</li>
+    <li>No clock</li>
+  </ol>
+
+  <h2>Identity</h2>
+  <figure class="logo">
+    <img src="assets/matter-of-time-horizontal-ink.svg" alt="matter of time wordmark">
+  </figure>
+  <div class="icons">
+    <img src="assets/what-determines-time-icon.svg" alt="App icon, version 1">
+    <img src="assets/what-determines-time-icon_2.svg" alt="App icon, version 2">
+    <img src="assets/what-determines-time-icon_3.svg" alt="App icon, version 3">
+  </div>
+
+  <h2>How it's built</h2>
+  <p>It's a static site with no build step: plain HTML, CSS and JavaScript. <span class="mono">js/runtime.js</span> renders the page templates, <span class="mono">js/app.js</span> starts the site and keeps it sized to the screen, and each page lives in its own file under <span class="mono">js/screens/</span>. The No Clock leaderboard is saved in each visitor's own browser.</p>
+
+  <h2>Credits</h2>
+  <p>Typefaces: IM Fell English and IM Fell English SC (Igino Marini), and IBM Plex Mono (IBM), served by Google Fonts.</p>
+
+  <footer class="mono">DES 112 &middot; Fall 2026</footer>
+</main>
+</body>
+</html>

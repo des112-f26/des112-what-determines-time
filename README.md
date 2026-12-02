@@ -1,12 +1,18 @@
-# What Determines Time?
+# Matter of Time
 
-An almanac of sixteen engraved instruments for telling time, arranged from the most literal (a flip clock) to the most abstract (no clock at all). A guessing game unlocks them in order. The site works on wide screens as a single scaled plate and on phones and tablets as one scrolling column.
+_Also called "What Determines Time?" (the project's working title and repository name)._
+
+A web almanac that tells the real time a different way every time you open it, from a sundial to your own heartbeat to no clock at all, and asks you to guess the hour before it shows you. Sixteen engraved instruments run from the most literal (a flip clock) to the most abstract (no clock at all). Guessing the time earns points, and points unlock the instruments in order. The app works on wide screens as a single scaled plate and on phones and tablets as one scrolling column.
+
+Payton West · DES 112 · 2026
 
 ## Live links
 
 - **Documentation site:** https://des112-f26.github.io/des112-what-determines-time/
 - **Working demo:** https://des112-f26.github.io/des112-what-determines-time/app/
+- **Screen recording:** https://des112-f26.github.io/des112-what-determines-time/assets/app-demo.mp4
 - **Repository:** https://github.com/des112-f26/des112-what-determines-time
+- **Figma board:** https://www.figma.com/design/uEIkzKD1tc7YTiBWX0vuzU/Payton-West-s-team-library?node-id=3523-2
 
 ## Folder layout
 
@@ -20,7 +26,7 @@ An almanac of sixteen engraved instruments for telling time, arranged from the m
       img/             favicon
     docs/            everything GitHub Pages serves
       index.html       documentation website
-      assets/          icons, wordmark, and the screen recording
+      assets/          images, icons, the stylesheet for the docs page, and the screen recording (app-demo.mp4)
       app/             the built, working demo
 
 The app is plain HTML, CSS and JavaScript with no build step, so `docs/app/` is a copy of `src/`. After you change anything in `src/`, copy it over again:
@@ -31,10 +37,14 @@ Copy-Item -Recurse -Force src\* docs\app\
 
 ## Credits
 
-- Typefaces: IM Fell English and IM Fell English SC (Igino Marini), and IBM Plex Mono (IBM), served by Google Fonts.
-- _Add anyone else to credit here: classmates, instructors, references, inspiration._
+- Interviews: Sasha, Liz, Kaylee, Danielle and Kaz, whose answers became several of the instruments.
+- Style reference: an engraving of two candle clocks from my Are.na reference board.
+- Typefaces in the app: IM Fell English and IM Fell English SC (Igino Marini) and IBM Plex Mono (IBM), served by Google Fonts.
+- Typefaces on the documentation site: Gloock, Italiana, Instrument Serif and IBM Plex Mono, served by Google Fonts.
 
 ## How I used AI
 
-- **Publishing and repository setup:** I used Claude Code (Anthropic) to install the GitHub CLI and Git, organize this repository into `src/` and `docs/`, draft this README and the documentation page, and publish the site with GitHub Pages.
-- _Describe in your own words how you used AI while designing and building the app (or that you didn't), and what you wrote or decided yourself._
+- I designed by writing. Every page, layout and interaction started as a prompt I wrote to Claude, first in Claude Design and then in Claude (Cowork) as a standalone app.
+- I made the decisions: which ideas to keep, the order of the instruments, which layout each page uses, and every color and reference, including a photo of antique clock hands and the brown I chose for the pupil.
+- Claude drew and coded the pages, recorded the screen recording, built the icon and wordmark from my direction, and drafted parts of the documentation site from my notes and interviews. I reviewed and edited them.
+- I used Claude Code to set up this GitHub repository, organize it into `src/` and `docs/`, and publish the site with GitHub Pages.
